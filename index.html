@@ -1,154 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PUBG Game Booster</title>
-    <style>
-        body {
-            background-color: #0d1117;
-            color: #ffffff;
-            font-family: system-ui, -apple-system, sans-serif;
-            margin: 0;
-            padding: 20px;
-            text-align: center;
-        }
-        .header {
-            background: linear-gradient(135deg, #1f6feb, #2ea043);
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-        .server-card {
-            background-color: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .server-info {
-            text-align: right;
-        }
-        .server-name {
-            font-size: 18px;
-            font-weight: bold;
-            margin: 0 0 5px 0;
-        }
-        .ping {
-            color: #3fb950;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .actions {
-            display: flex;
-            gap: 8px;
-        }
-        button {
-            border: none;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .btn-copy {
-            background-color: #21262d;
-            color: #c9d1d9;
-            border: 1px solid #30363d;
-        }
-        .btn-connect {
-            background-color: #238636;
-            color: white;
-        }
-        .btn-connect:active, .btn-copy:active {
-            transform: scale(0.95);
-        }
-        .note {
-            background-color: #161b22;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: #8b949e;
-            margin-top: 20px;
-            border-right: 3px solid #f0883e;
-            text-align: right;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUBG Game Booster</title>
+<style>
+body {
+ background:#0d1117;
+ color:white;
+ font-family:system-ui,sans-serif;
+ margin:0;
+ padding:20px;
+ text-align:center;
+}
+.header {
+ background:linear-gradient(135deg,#1f6feb,#2ea043);
+ padding:20px;
+ border-radius:15px;
+ margin-bottom:20px;
+}
+.server-card {
+ background:#161b22;
+ border:1px solid #30363d;
+ border-radius:12px;
+ padding:15px;
+ margin-bottom:15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+.server-info {text-align:right}
+.server-name {font-size:16px;font-weight:bold}
+.ping {color:#8b949e;font-size:13px;margin-top:7px}
+.status {color:#d29922;font-size:12px;margin-top:5px}
+.actions {display:flex;flex-direction:column;gap:7px}
+button {
+ border:0;padding:10px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.btn-copy {background:#21262d;color:white}
+.btn-connect {background:#238636;color:white}
+button:disabled {opacity:.4;cursor:not-allowed}
+.note {
+ background:#161b22;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ color:#8b949e;
+ margin-top:20px;
+ border-right:3px solid #f0883e;
+ text-align:right;
+}
+</style>
 </head>
 <body>
 
-    <div class="header">
-        <h2>🚀 مسرّع ببجي (Game Booster)</h2>
-        <p>اختر أقرب خادم لتقليل البينق واستقرار الاتصال</p>
-    </div>
+<div class="header">
+<h2>🚀 PUBG Game Booster</h2>
+<p>اختر خادم الاتصال المناسب لك</p>
+</div>
 
-    <div id="servers-list"></div>
+<div id="servers-list"></div>
 
-    <div class="note">
-        <strong>ملاحظة:</strong> لتشغيل الخوادم تلقائياً، يجب أن يكون تطبيق <b>v2rayNG</b> مثبتاً على هاتفك، أو يمكنك نسخ الكود ولصقه يدوياً.
-    </div>
+<div class="note">
+<strong>ملاحظة:</strong>
+يجب توفير رابط VLESS أو VMess حقيقي لكل دولة.
+هذا التطبيق يعرض الخوادم ويساعد على استيراد إعداداتها،
+أما إنشاء اتصال VPN فعلي فيحتاج تطبيق Android داعماً لـ VPN.
+</div>
 
-    <script>
-        // ضع روابط الخوادم المجانية الحقيقية هنا (VLESS أو VMess أو Trojan)
-        const servers = [
-            {
-                name: "🇸🇦 السعودية - الرياض (الأفضل)",
-                ping: "28 ms",
-                config: "vless://ضع-رابط-الخادم-السعودي-هنا"
-            },
-            {
-                name: "🇧🇭 البحرين - المنامة",
-                ping: "34 ms",
-                config: "vless://ضع-رابط-الخادم-البحريني-هنا"
-            },
-            {
-                name: "🇦🇪 الإمارات - دبي",
-                ping: "42 ms",
-                config: "vless://ضع-رابط-الخادم-الاماراتي-هنا"
-            },
-            {
-                name: "🇩🇪 ألمانيا - فرانكفورت (أوروبا)",
-                ping: "65 ms",
-                config: "vless://ضع-رابط-الخادم-الالماني-هنا"
-            }
-        ];
+<script>
+const servers = [
+ {
+  name:"🇧🇭 البحرين - المنامة",
+  config:""
+ },
+ {
+  name:"🇦🇪 الإمارات - دبي",
+  config:""
+ },
+ {
+  name:"🇸🇦 السعودية - الرياض",
+  config:""
+ },
+ {
+  name:"🇹🇷 تركيا - إسطنبول",
+  config:""
+ }
+];
 
-        const listContainer = document.getElementById('servers-list');
+const list = document.getElementById("servers-list");
 
-        servers.forEach((server) => {
-            const card = document.createElement('div');
-            card.className = 'server-card';
-            card.innerHTML = `
-                <div class="server-info">
-                    <div class="server-name">${server.name}</div>
-                    <div class="ping">● البينق المتوقع: ${server.ping}</div>
-                </div>
-                <div class="actions">
-                    <button class="btn-copy" onclick="copyConfig('${server.config}')">نسخ</button>
-                    <button class="btn-connect" onclick="connectServer('${server.config}')">اتصال</button>
-                </div>
-            `;
-            listContainer.appendChild(card);
-        });
+servers.forEach(server => {
+ const card = document.createElement("div");
+ card.className="server-card";
 
-        function copyConfig(configText) {
-            navigator.clipboard.writeText(configText).then(() => {
-                alert("✅ تم نسخ إعدادات الخادم! افتح تطبيق v2rayNG والصق الرابط.");
-            }).catch(() => {
-                alert("❌ فشل النسخ، يرجى المحاولة مرة أخرى.");
-            });
-        }
+ const info=document.createElement("div");
+ info.className="server-info";
 
-        function connectServer(configText) {
-            // ينسخ الرابط أولاً كإجراء احتياطي ثم يفتح تطبيق v2rayNG
-            navigator.clipboard.writeText(configText);
-            window.location.href = "v2rayng://install-config?url=" + encodeURIComponent(configText);
-        }
-    </script>
+ const name=document.createElement("div");
+ name.className="server-name";
+ name.textContent=server.name;
+
+ const ping=document.createElement("div");
+ ping.className="ping";
+ ping.textContent="البينق: غير مقاس";
+
+ const status=document.createElement("div");
+ status.className="status";
+ status.textContent=server.config
+  ? "جاهز للاستيراد"
+  : "بانتظار إضافة الخادم";
+
+ info.append(name,ping,status);
+
+ const actions=document.createElement("div");
+ actions.className="actions";
+
+ const copy=document.createElement("button");
+ copy.className="btn-copy";
+ copy.textContent="نسخ الإعدادات";
+ copy.disabled=!server.config;
+
+ copy.onclick=async()=>{
+  try {
+   await navigator.clipboard.writeText(server.config);
+   alert("تم نسخ إعدادات الخادم");
+  } catch(e) {
+   alert("تعذر النسخ");
+  }
+ };
+
+ const connect=document.createElement("button");
+ connect.className="btn-connect";
+ connect.textContent="فتح الخادم";
+ connect.disabled=!server.config;
+
+ connect.onclick=()=>{
+  navigator.clipboard.writeText(server.config)
+   .catch(()=>{});
+  window.location.href=server.config;
+ };
+
+ actions.append(copy,connect);
+ card.append(info,actions);
+ list.appendChild(card);
+});
+</script>
 
 </body>
 </html>
